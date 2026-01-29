@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>QRIS Pembayaran</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      padding: 20px;
+      background: #f8f8f8;
+    }
+    #qrcode {
+      margin: 20px auto;
+    }
+    .info {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+    .btn {
+      margin-top: 20px;
+      padding: 12px 24px;
+      background: #0f9d58;
+      color: white;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Pembayaran QRIS</h2>
+  <div id="qrcode"></div>
+
+  <div class="info">
+    <p><strong>Toko:</strong> TOKO CANSILA</p>
+    <p><strong>Nominal:</strong> Rp15.000</p>
+    <p><strong>Lokasi:</strong> JAKARTA</p>
+  </div>
+
+  <!-- Tombol Transfer DANA langsung (contoh) -->
+  <a class="btn" href="https://link.dana.id/p2mlink?params=[orderId=p6yntj8f]" target="_blank">
+    Transfer Sekarang
+  </a>
+
+  <script>
+    const payload = "00020101021226670016COM.NOBUBANK.WWW01189360050300000879140214104515482602220303UMI51440014ID.CO.QRIS.WWW0215ID20232539118380303UMI5204511153033605405150005802ID5912TOKO CANSILA6010JAKARTA61054111162070703A016304EB35";
+    QRCode.toCanvas(document.getElementById('qrcode'), payload, { width: 280 }, function (error) {
+      if (error) console.error(error);
+    });
+  </script>
+
+</body>
+</html>
